@@ -62,9 +62,13 @@ All the APIs developed are REST compliant and, they all return and accept JSON O
 [ ] We can also look for any correlation between queues and apps that frequently request messages from particular queues and place them on same machine, for faster service.
 
 The ideal approach for any scaling activity requires identifying use-cases and bottlenecks and actions are defined accordingly.
+
 >> There can be scenarios of a single message being consumed by multiple apps, in which case our system becomes read extensive.
+
 — Here we can choose to implement threads whose sole purpose is to speed up the “message return” process.
+
 >> Also it might be the case, that we actually have very distinct messages coming in most frequently and there is very less duplication in terms of consumption.
+
 — Here we can choose to introduce parallel writing to multiple queues using dedicated threads for each of them.
 
 This is my understanding of the system at the time-being. Please highlight any shortcomings in my approach or any significant point that I might have overlooked in the process.
